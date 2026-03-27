@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BAM Mobile Sitemap Canvas</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-copy">
+          <p class="eyebrow">Prototype</p>
+          <h1>Mobile Sitemap Canvas</h1>
+          <p class="subcopy">
+            Draggable sitemap workspace seeded from the current BAM mobile IA.
+          </p>
+        </div>
+        <div class="topbar-meta">
+          <div class="meta-pill">Standalone HTML</div>
+          <div class="meta-pill">No build step</div>
+          <div class="meta-pill">Drag to reorganize</div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <section class="panel">
+            <h2>How To Use</h2>
+            <p>
+              Open this file directly in your browser, then drag cards around to
+              explore alternative sitemap arrangements. Connectors update live.
+            </p>
+          </section>
+
+          <section class="panel">
+            <h2>Legend</h2>
+            <div class="legend-list">
+              <div class="legend-item">
+                <span class="legend-swatch legend-root"></span>
+                <span>App root</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch legend-top"></span>
+                <span>Top-level sections</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch legend-child"></span>
+                <span>Child screens</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch legend-nested"></span>
+                <span>Nested child screens</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Current Focus</h2>
+            <ul class="sidebar-list">
+              <li>Uses the merged <code>Profile &amp; Settings</code> structure.</li>
+              <li>Shows compact content summaries inside each card.</li>
+              <li>Positions reset on refresh for this first version.</li>
+            </ul>
+          </section>
+        </aside>
+
+        <section class="workspace-panel">
+          <div class="workspace-header">
+            <div>
+              <h2>BAM Mobile App IA Board</h2>
+              <p>Scroll around the board and drag cards to iterate on hierarchy.</p>
+            </div>
+          </div>
+
+          <div class="workspace-viewport" id="workspaceViewport">
+            <div class="workspace" id="workspace">
+              <svg
+                class="connector-layer"
+                id="connectorLayer"
+                aria-hidden="true"
+              ></svg>
+              <div class="card-layer" id="cardLayer"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="nodeCardTemplate">
+      <article class="node-card" tabindex="0">
+        <div class="node-card__header">
+          <div class="node-card__meta"></div>
+          <h3 class="node-card__title"></h3>
+        </div>
+        <div class="node-card__body">
+          <ul class="node-card__content"></ul>
+        </div>
+      </article>
+    </template>
+
+    <script src="./sitemap-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
